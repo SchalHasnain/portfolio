@@ -33,17 +33,21 @@ const stops = [
   { p: [6.3, 2.35, -0.77], t: [0, 2.25, -0.77], f: 34, side: 0.2, sky: 'noon' },
   { p: [6.3, 2.35, -2.32], t: [0, 2.25, -2.32], f: 34, side: 0.2, sky: 'noon' },
   { p: [6.3, 2.35, -3.87], t: [0, 2.25, -3.87], f: 34, side: 0.2, sky: 'noon' },
-  { p: [5.0, 10.2, -1.55], t: [0.05, 3.3, -1.55], f: 45, side: 0.2, sky: 'gold' },
-  { p: [-8.2, 2.4, -3.1], t: [0, 2.3, -3.1], f: 34, side: -0.2, sky: 'gold' },
-  { p: [-8.2, 2.4, 0.0], t: [0, 2.3, 0.0], f: 34, side: -0.2, sky: 'gold' },
+  { p: [6.3, 2.35, -5.42], t: [0, 2.25, -5.42], f: 34, side: 0.2, sky: 'noon' },
+  { p: [6.3, 2.35, -6.97], t: [0, 2.25, -6.97], f: 34, side: 0.2, sky: 'noon' },
+  { p: [6.2, 13.2, -3.1], t: [0.1, 3.1, -3.1], f: 45, side: 0.2, sky: 'gold', narrow: 1.4 },
+  { p: [-7.6, 2.4, -6.2], t: [0, 2.3, -6.2], f: 34, side: -0.2, sky: 'gold' },
+  { p: [-7.6, 2.4, -3.1], t: [0, 2.3, -3.1], f: 34, side: -0.2, sky: 'gold' },
+  { p: [-7.6, 2.4, 0.0], t: [0, 2.3, 0.0], f: 34, side: -0.2, sky: 'gold' },
   { p: [-7.2, 1.7, 15], t: [-2.6, 2.1, 1.5], f: 40, side: -0.2, sky: 'dusk' },
-  { p: [3.5, 2.5, -14.2], t: [0, 2.35, -4], f: 36, side: 0.2, sky: 'night' },
+  { p: [3.5, 2.5, -17.3], t: [0, 2.35, -7.1], f: 36, side: 0.2, sky: 'night' },
 ];
 // Extra waypoints so the camera goes round or over the truck, never through it.
-const via = { 0: [[8.6, 2.3, 4.6]], 5: [[-5.6, 7.4, -2.4]], 7: [[-8.6, 2.6, 6.2]], 8: [[-15, 6.5, 4], [-13, 6, -11]] };
+const via = { 0: [[8.6, 2.3, 4.6]], 7: [[-5.6, 9, -4.6]], 10: [[-8.6, 2.6, 6.2]], 11: [[-16, 7, 3], [-14, 6.4, -13]] };
+const CAREER = 11;
 
 async function start() {
-  await Promise.all([document.fonts.load('400 40px Rakkas', 'Schal 13F'), document.fonts.load("700 40px 'Noto Nastaliq Urdu'", 'پھر ملیں گے')]).catch(() => {});
+  await Promise.all([document.fonts.load('400 40px Rakkas', 'Schal 100+'), document.fonts.load("700 40px 'Noto Nastaliq Urdu'", 'پھر ملیں گے')]).catch(() => {});
   const small = Math.min(innerWidth, innerHeight) < 620;
   const renderer = new THREE.WebGLRenderer({ canvas: $('#stage'), alpha: true, antialias: true, powerPreference: 'high-performance' });
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
@@ -52,8 +56,8 @@ async function start() {
   const truck = buildTruck(renderer, small), world = buildWorld(truck);
   scene.add(truck.root, world.group);
   const amb = new THREE.AmbientLight('#fff', 1.25), key = new THREE.DirectionalLight('#fff', 2.3);
-  key.castShadow = true; key.shadow.mapSize.set(1024, 1024); Object.assign(key.shadow.camera, { left: -11, right: 11, top: 11, bottom: -11, near: 1, far: 50 }); key.shadow.bias = -0.0008; key.shadow.normalBias = 0.03;
-  scene.add(amb, key, key.target);
+  key.castShadow = true; key.shadow.mapSize.set(1024, 1024); Object.assign(key.shadow.camera, { left: -13, right: 13, top: 13, bottom: -13, near: 1, far: 50 }); key.shadow.bias = -0.0008; key.shadow.normalBias = 0.03;
+  key.target.position.set(0, 0, -2); scene.add(amb, key, key.target);
   // headlights
   const beam = new THREE.MeshBasicMaterial({ color: '#ffe9a0', transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide });
   for (const s of [1, -1]) { const g = new THREE.ConeGeometry(1.5, 9, 28, 1, true); g.translate(0, -4.5, 0); g.rotateX(-Math.PI / 2 - 0.09); const m = new THREE.Mesh(g, beam); m.position.set(s * 0.9, 1.5, 3.95); truck.root.add(m); }
@@ -118,7 +122,7 @@ async function start() {
     // camera
     curves[i].getPoint(f, pos); tgt.set(...A.t).lerp(a3.set(...B.t), f);
     yaw += (yawTo - yaw) * (1 - Math.exp(-dt * (grab ? 14 : 4)));
-    const back = wide ? THREE.MathUtils.clamp(1.62 / camera.aspect, 1, 1.35) : THREE.MathUtils.clamp(1.42 / (camera.aspect * 1.75), 1.0, 1.9);
+    const back = wide ? THREE.MathUtils.clamp(1.62 / camera.aspect, 1, 1.35) : THREE.MathUtils.clamp(1.42 / (camera.aspect * 1.75), 1.0, 1.9) * lerp(A.narrow || 1, B.narrow || 1, f);
     pos.sub(tgt).multiplyScalar(back).applyAxisAngle(up, yaw - mx * 0.1).add(tgt); pos.y = Math.max(0.5, pos.y - my * 0.35);
     camera.position.copy(pos); camera.up.set(0, 1, 0); camera.lookAt(tgt); camera.fov = lerp(A.f, B.f, f);
     const side = lerp(A.side, B.side, f);
@@ -133,7 +137,7 @@ async function start() {
     world.palette(p, q, f); beam.opacity = pos.z > 2 ? night * 0.2 : 0;
     title.style.opacity = Math.max(0, 1 - at * 3); title.style.transform = `translate3d(0,${-at * 22}vh,0)`; title.style.visibility = at > 0.4 ? 'hidden' : 'visible';
     // milestones: roll in during the career stop, then rest beside the road
-    const j = at - 8;
+    const j = at - CAREER;
     world.stones.forEach((s, k) => { s.visible = j > -0.9 && j < 0.75; s.position.set(-4.8, 0, [-5.5, 0, 4.4, 8.2][k] + (j < 0 ? j * j * 60 : j * -14)); s.scale.setScalar(0.86); s.rotation.y = -0.2; });
     truck.update(now / 1000, dt, speed, night, calm); world.update(off);
     renderer.render(scene, camera);
@@ -144,6 +148,11 @@ async function start() {
   }
   document.addEventListener('visibilitychange', () => { if (!document.hidden) { last = performance.now(); requestAnimationFrame(frame); } });
   requestAnimationFrame((t) => { last = t; frame(t); root.classList.add('ready'); });
+  if (import.meta.env.DEV) window.__film = {
+    start: () => { measure(); scrollTo(0, 0); at = 0; arrive = 0; },
+    go: (n) => { const i = Math.min(marks.length - 2, Math.floor(n)); scrollTo(0, marks[i] + (n - i) * (marks[i + 1] - marks[i])); },
+    honk: () => truck.honk(),
+  };
   if (import.meta.env.DEV) window.__jump = (n) => { const i = Math.floor(n), f = n - i; root.style.scrollBehavior = 'auto'; scrollTo(0, marks[i] + (f ? f * (marks[i + 1] - marks[i]) : 0)); at = place(); arrive = 1; };
 }
 

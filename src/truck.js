@@ -3,15 +3,16 @@ import { C } from './paint.js';
 import * as P from './panels.js';
 
 // Truck faces +z. Its own left side is +x, so from there the front is on the viewer's left.
-export const CARGO = ['Laravel', 'PHP', 'Node.js', 'TypeScript', 'React', 'Angular', 'Vue', 'PostgreSQL', 'AWS', 'Docker', 'Redis', 'AI agents'];
+export const CARGO = ['Laravel', 'PHP', 'Node.js', 'TypeScript', 'GraphQL', 'REST APIs', 'React', 'Angular', 'Vue', 'PostgreSQL', 'MySQL', 'MongoDB', 'AWS', 'Docker', 'Kubernetes', 'Redis', 'CRMs', 'AI agents'];
 
 export function buildTruck(renderer, small) {
   const ramp = new THREE.DataTexture(new Uint8Array([150, 215, 255]), 3, 1, THREE.RedFormat);
   ramp.minFilter = ramp.magFilter = THREE.NearestFilter; ramp.needsUpdate = true;
   const flat = (color, extra) => new THREE.MeshToonMaterial({ color, gradientMap: ramp, ...extra });
   const tex = (c, rx = 1) => {
-    if (small && c.width > 1024) {
-      const d = document.createElement('canvas'); d.width = c.width / 2; d.height = c.height / 2;
+    const most = small ? 3072 : renderer.capabilities.maxTextureSize;
+    if (c.width > most || (small && c.width > 1024)) {
+      const d = document.createElement('canvas'); const k = Math.min(0.5, most / c.width); d.width = c.width * k; d.height = c.height * k;
       d.getContext('2d').drawImage(c, 0, 0, d.width, d.height); c = d;
     }
     const t = new THREE.CanvasTexture(c);
@@ -31,14 +32,14 @@ export function buildTruck(renderer, small) {
   const pattiA = P.strip(1024, 64, [C.red, C.lemon, C.cobalt]), pattiB = P.strip(1024, 64, [C.ink, C.sea, C.pink]);
 
   // chassis
-  add(box(1.5, 0.22, 8), ink, 0, 0.86, -0.7);
+  add(box(1.5, 0.22, 11), ink, 0, 0.86, -2.2);
 
   // cargo box: order of box materials is +x, -x, +y, -y, +z, -z
-  const L = 6.2, H = 2.28, W = 2.5, zc = -1.55, yb = 1.14;
+  const L = 9.3, H = 2.28, W = 2.5, zc = -3.1, yb = 1.14, back = zc - L / 2;
   add(box(W, H, L), [painted(P.leftWall()), painted(P.rightWall()), wood, ink, cobalt, painted(P.rear())], 0, yb + H / 2, zc);
   const skirt = P.skirt();
   for (const s of [1, -1]) {
-    add(box(0.06, 0.36, 3.5), painted(skirt), s * 1.2, 0.95, -0.35);
+    add(box(0.06, 0.36, 5.5), painted(skirt), s * 1.2, 0.95, -1.4);
     add(box(0.1, 0.2, L + 0.12), painted(pattiA, 2), s * 1.27, yb + H + 0.04, zc);
     add(box(0.1, 0.12, L + 0.12), painted(pattiB, 2), s * 1.27, yb, zc);
   }
@@ -47,7 +48,7 @@ export function buildTruck(renderer, small) {
   const petals = [];
   const petalGeo = new THREE.SphereGeometry(0.13, 10, 8);
   const petalAt = (x, y, z, i, sx, sz) => petals.push([x, y, z, i, sx, sz]);
-  for (let i = 0; i < 25; i++) for (const s of [1, -1]) petalAt(s * 1.27, yb + H + 0.2, zc - L / 2 + 0.12 + i * 0.248, i, 0.3, 1);
+  for (let i = 0; i < 37; i++) for (const s of [1, -1]) petalAt(s * 1.27, yb + H + 0.2, zc - L / 2 + 0.12 + i * 0.2517, i, 0.3, 1);
   for (let i = 0; i < 10; i++) petalAt(-1.13 + i * 0.251, yb + H + 0.2, zc - L / 2 - 0.02, i, 1, 0.3);
 
   // cab
@@ -118,16 +119,16 @@ export function buildTruck(renderer, small) {
   // chains with bells
   const chains = [];
   for (let i = 0; i < 24; i++) chains.push([-1.25 + i * 0.1087, 0.82, 4.0, 0.34 + 0.09 * Math.sin((i / 23) * Math.PI * 3), 'x']);
-  for (let i = 0; i < 20; i++) chains.push([-1.2 + i * 0.1263, 1.1, -4.68, 0.3 + 0.08 * Math.sin((i / 19) * Math.PI * 3), 'x']);
-  for (let i = 0; i < 26; i++) for (const s of [1, -1]) chains.push([s * 1.24, 0.78, -2.0 + i * 0.132, 0.24 + 0.05 * Math.sin(i * 0.9), 'z']);
+  for (let i = 0; i < 20; i++) chains.push([-1.2 + i * 0.1263, 1.1, back - 0.03, 0.3 + 0.08 * Math.sin((i / 19) * Math.PI * 3), 'x']);
+  for (let i = 0; i < 41; i++) for (const s of [1, -1]) chains.push([s * 1.24, 0.78, -4.05 + i * 0.132, 0.24 + 0.05 * Math.sin(i * 0.9), 'z']);
   const strandGeo = new THREE.CylinderGeometry(0.009, 0.009, 1, 5); strandGeo.translate(0, -0.5, 0);
   const strands = instanced(strandGeo, flat('#d8dbe6'), chains.length), bells = instanced(new THREE.SphereGeometry(0.036, 8, 6), flat('#ffffff'), chains.length);
   chains.forEach((_, k) => bells.setColorAt(k, colors[k % 6]));
 
   // fairy lights
   const spots = [];
-  for (let i = 0; i < 32; i++) for (const s of [1, -1]) spots.push([s * 1.34, yb + H - 0.09, zc - L / 2 + 0.1 + i * 0.1935]);
-  for (let i = 0; i < 32; i++) for (const s of [1, -1]) spots.push([s * 1.34, yb - 0.04, zc - L / 2 + 0.1 + i * 0.1935]);
+  for (let i = 0; i < 48; i++) for (const s of [1, -1]) spots.push([s * 1.34, yb + H - 0.09, zc - L / 2 + 0.1 + i * 0.1937]);
+  for (let i = 0; i < 48; i++) for (const s of [1, -1]) spots.push([s * 1.34, yb - 0.04, zc - L / 2 + 0.1 + i * 0.1937]);
   for (let i = 0; i < 14; i++) for (const y of [yb + H - 0.13, yb + 0.12]) spots.push([-1.2 + i * 0.1846, y, zc - L / 2 - 0.06]);
   for (let i = 0; i < 12; i++) for (const s of [1, -1]) spots.push([s * 1.22, yb + 0.2 + i * 0.18, zc - L / 2 - 0.06]);
   const bulbMat = new THREE.MeshBasicMaterial({ color: '#ffffff' });
@@ -139,7 +140,7 @@ export function buildTruck(renderer, small) {
   const wheels = [];
   const tyre = new THREE.CylinderGeometry(0.54, 0.54, 0.34, 36); tyre.rotateZ(Math.PI / 2);
   const face = new THREE.CircleGeometry(0.4, 36);
-  for (const [z, dual] of [[2.72, 0], [-3.0, 1]]) for (const s of [1, -1]) {
+  for (const [z, dual] of [[2.72, 0], [-4.95, 1], [-6.2, 1]]) for (const s of [1, -1]) {
     const w = new THREE.Group(); w.position.set(s * 1.02, 0.54, z); root.add(w); wheels.push(w);
     add(tyre, ink, 0, 0, 0, w); if (dual) add(tyre, ink, -s * 0.37, 0, 0, w);
     const f = add(face, hubTex, s * 0.176, 0, 0, w); f.rotation.y = (s * Math.PI) / 2; f.castShadow = false;
@@ -148,21 +149,21 @@ export function buildTruck(renderer, small) {
     a.rotation.y = Math.PI / 2; a.position.set(s * 1.2, 0.56, z); a.castShadow = true; body.add(a);
   }
   for (const s of [1, -1]) {
-    add(new THREE.PlaneGeometry(0.6, 0.6), new THREE.MeshToonMaterial({ map: tex(P.flap(s > 0 ? 'Lahore' : 'Horn please')), gradientMap: ramp, side: THREE.DoubleSide }), s * 0.92, 0.62, -3.85).rotation.y = Math.PI;
-    add(box(0.26, 0.12, 0.05), new THREE.MeshBasicMaterial({ color: '#ff3b2f' }), s * 1.05, 1.04, -4.68);
+    add(new THREE.PlaneGeometry(0.6, 0.6), new THREE.MeshToonMaterial({ map: tex(P.flap(s > 0 ? 'Lahore' : 'Horn please')), gradientMap: ramp, side: THREE.DoubleSide }), s * 0.92, 0.62, back + 0.72).rotation.y = Math.PI;
+    add(box(0.26, 0.12, 0.05), new THREE.MeshBasicMaterial({ color: '#ff3b2f' }), s * 1.05, 1.04, back - 0.03);
   }
-  add(box(2.5, 0.1, 0.12), gold, 0, 1.04, -4.63);
+  add(box(2.5, 0.1, 0.12), gold, 0, 1.04, back + 0.02);
 
   // painted crates on the roof, one per tool
   const crates = [];
   CARGO.forEach((name, i) => {
-    const col = i % 4, row = Math.floor(i / 4), lid = painted(P.crateLid(name, i)), side = [red, cobalt, teal, flat(C.pink), flat(C.orange), flat(C.deep)][i % 6];
+    const col = i % 6, row = Math.floor(i / 6), lid = painted(P.crateLid(name, i)), side = [red, cobalt, teal, flat(C.pink), flat(C.orange), flat(C.deep)][i % 6];
     const h = 0.42 + ((i * 7) % 5) * 0.045, g = new THREE.Group();
     // lid text reads left to right when seen from the truck's left (+x) side
     const top = add(new THREE.PlaneGeometry(1.3, 0.7), lid, 0, h / 2 + 0.004, 0, g); top.quaternion.setFromRotationMatrix(M.makeBasis(new THREE.Vector3(0, 0, -1), new THREE.Vector3(-1, 0, 0), new THREE.Vector3(0, 1, 0)));
     add(box(0.7, h, 1.3), side, 0, 0, 0, g);
     for (const s of [1, -1]) { add(box(0.72, 0.07, 0.07), gold, 0, h * 0.28, s * 0.63, g); add(box(0.72, 0.07, 0.07), gold, 0, -h * 0.28, s * 0.63, g); }
-    g.position.set([-0.78, 0, 0.78][row], yb + H + h / 2, 0.58 - col * 1.42); g.rotation.y = (((i * 37) % 7) - 3) * 0.014;
+    g.position.set([-0.78, 0, 0.78][row], yb + H + h / 2, 0.62 - col * 1.49); g.rotation.y = (((i * 37) % 7) - 3) * 0.014;
     g.userData.y = g.position.y; g.userData.k = i; body.add(g); crates.push(g);
   });
 

@@ -6,9 +6,9 @@ import {
 
 const TAU = Math.PI * 2;
 
-// Four paintings of the work, front of truck to back.
+// Six paintings of the work, front of truck to back, then three projects.
 const scenes = {
-  // ETF and 13F tracking: a price chart painted as a mountain range.
+  // Market data: a price chart painted as a mountain range.
   market(g, x, y, w, h) {
     skyWash(g, x, y, w, h, ['#ff7a3c', '#ffc24b', '#fff0a8']);
     sun(g, x + w * 0.27, y + h * 0.36, h * 0.12);
@@ -71,6 +71,63 @@ const scenes = {
     [[0.13, 0.24, 0.09], [0.86, 0.22, 0.09], [0.87, 0.74, 0.1], [0.12, 0.78, 0.09]].forEach(([a, b, s], i) => courier(g, x + a * w, y + b * h, h * s, [C.lemon, C.blush, C.white, C.sky][i], C.teal, C.marigold));
     for (let i = 0; i < 9; i++) spray(g, x + (i + 0.4) * w * 0.12, y + h * 1.0, h * 0.09, 0, [C.lemon, C.white, C.red], 8);
   },
+  // AI agents: a garlanded robot carrying out errands.
+  agents(g, x, y, w, h) {
+    skyWash(g, x, y, w, h, ['#1c3fae', '#6fc3f2', '#fff0a8']);
+    for (let i = 0; i < 22; i++) at(g, x + w * 0.5, y + h * 0.5, (i / 22) * TAU, 1, () => { g.fillStyle = i % 2 ? 'rgba(255,224,74,.5)' : 'rgba(255,255,255,.14)'; g.beginPath(); g.moveTo(0, 0); g.lineTo(-w * 0.13, -w); g.lineTo(w * 0.13, -w); g.fill(); });
+    at(g, x + w / 2, y + h * 0.53, 0, h / 640, () => {
+      const box = (a, b, c, d, r, f) => { g.beginPath(); g.roundRect(a, b, c, d, r); g.fillStyle = f; g.fill(); g.strokeStyle = C.ink; g.lineWidth = 7; g.stroke(); };
+      const limb = (pts, c) => { for (const [k, l] of [[C.ink, 34], [c, 22]]) { g.beginPath(); pts.forEach((p, i) => g[i ? 'lineTo' : 'moveTo'](...p)); g.strokeStyle = k; g.lineWidth = l; g.lineCap = g.lineJoin = 'round'; g.stroke(); } };
+      limb([[-84, 20], [-150, 40], [-158, -44]], C.marigold); limb([[84, 20], [150, 40], [158, -44]], C.marigold);
+      limb([[-40, 120], [-44, 196]], C.marigold); limb([[40, 120], [44, 196]], C.marigold);
+      box(-90, -26, 180, 158, 26, C.red); patti(g, -84, 100, 168, 24, [C.cobalt, C.lemon, C.white]); flower(g, 0, 40, 52, C.white, C.pink, C.marigold, 10);
+      box(-78, -178, 156, 126, 30, C.teal); box(-60, -152, 120, 62, 22, C.ink);
+      g.fillStyle = C.lemon; [-28, 28].forEach((q) => { g.beginPath(); g.arc(q, -121, 15, 0, TAU); g.fill(); });
+      g.strokeStyle = C.white; g.lineWidth = 6; g.beginPath(); g.arc(0, -84, 20, 0.3, 2.84); g.stroke();
+      g.strokeStyle = C.ink; g.lineWidth = 7; g.beginPath(); g.moveTo(0, -178); g.lineTo(0, -214); g.stroke(); flower(g, 0, -226, 28, C.pink, C.white, C.lemon, 8);
+      for (let i = 0; i < 9; i++) { const a = Math.PI * (0.08 + i * 0.105); flower(g, Math.cos(a) * 88, -54 + Math.sin(a) * 44, 17, i % 2 ? C.marigold : C.red, C.lemon, C.white, 7); }
+      box(-206, -112, 96, 66, 6, C.white); g.strokeStyle = C.ink; g.lineWidth = 5; g.beginPath(); g.moveTo(-206, -112); g.lineTo(-158, -76); g.lineTo(-110, -112); g.stroke();
+      box(118, -134, 80, 92, 6, C.white); g.strokeStyle = C.green; g.lineWidth = 13; g.beginPath(); g.moveTo(136, -88); g.lineTo(153, -70); g.lineTo(182, -110); g.stroke();
+    });
+    for (let i = 0; i < 6; i++) spray(g, x + (i + 0.4) * w * 0.19, y + h * (0.94 - (i % 2) * 0.03), h * 0.085, 0, [[C.red, C.blush, C.lemon], [C.white, C.sky, C.red]][i % 2], 8);
+  },
+  // Integrations: a telephone and a stack of coins on one shelf, calls ringing out.
+  calls(g, x, y, w, h) {
+    skyWash(g, x, y, w, h, ['#5b1a8b', '#c2256f', '#ffb400']);
+    for (let i = 5; i > 0; i--) { g.beginPath(); g.arc(x + w * 0.47, y + h * 0.4, h * 0.105 * i, 0, TAU); g.fillStyle = i % 2 ? 'rgba(255,224,74,.34)' : 'rgba(255,255,255,.16)'; g.fill(); }
+    at(g, x + w * 0.47, y + h * 0.56, 0, h / 640, () => {
+      const st = (f, l = 8) => { g.fillStyle = f; g.fill(); g.strokeStyle = C.ink; g.lineWidth = l; g.lineJoin = 'round'; g.stroke(); };
+      g.beginPath(); g.moveTo(-126, 120); g.bezierCurveTo(-118, 20, -80, -34, -56, -52); g.lineTo(56, -52); g.bezierCurveTo(80, -34, 118, 20, 126, 120); g.closePath(); st(C.red);
+      patti(g, -120, 92, 240, 28, [C.cobalt, C.lemon, C.white]);
+      g.beginPath(); g.moveTo(-168, -72); g.bezierCurveTo(-170, -176, 170, -176, 168, -72); g.lineTo(92, -62); g.bezierCurveTo(90, -108, -90, -108, -92, -62); g.closePath(); st(C.cobalt);
+      patti(g, -52, -138, 104, 20, [C.pink, C.lemon, C.white]);
+      g.beginPath(); g.arc(0, 28, 64, 0, TAU); st(C.lemon);
+      for (let i = 0; i < 10; i++) { const a = (i / 10) * TAU; g.beginPath(); g.arc(Math.cos(a) * 46, 28 + Math.sin(a) * 46, 9, 0, TAU); g.fillStyle = C.ink; g.fill(); }
+      flower(g, 0, 28, 31, C.pink, C.white, C.marigold, 9);
+    });
+    for (const [a, n] of [[0.8, 5], [0.9, 3]]) for (let i = 0; i < n; i++) { g.beginPath(); g.ellipse(x + w * a, y + h * (0.75 - i * 0.036), h * 0.062, h * 0.025, 0, 0, TAU); g.fillStyle = i % 2 ? C.lemon : C.marigold; g.fill(); g.strokeStyle = C.ink; g.lineWidth = 6; g.stroke(); }
+    g.fillStyle = C.teal; g.fillRect(x, y + h * 0.77, w, h * 0.3); patti(g, x, y + h * 0.765, w, 34, [C.ink, C.lemon, C.red]);
+    for (let i = 0; i < 6; i++) spray(g, x + (i + 0.4) * w * 0.19, y + h * 0.92, h * 0.085, 0, [[C.marigold, C.lemon, C.red], [C.white, C.blush, C.red]][i % 2], 8);
+  },
+  // This portfolio: a painted truck on a painted truck.
+  truck(g, x, y, w, h) {
+    skyWash(g, x, y, w, h, ['#00867d', '#3cc7b4', '#fff0a8']);
+    sun(g, x + w * 0.85, y + h * 0.32, h * 0.1);
+    mountains(g, x, y + h * 0.8, w, [[0.12, h * 0.36, 0.42], [0.88, h * 0.4, 0.44]], C.cobalt, C.sky);
+    g.fillStyle = C.green; g.fillRect(x, y + h * 0.76, w, h * 0.3); g.fillStyle = '#4a3a63'; g.fillRect(x, y + h * 0.83, w, h * 0.1);
+    at(g, x + w * 0.5, y + h * 0.86, 0, h / 460, () => {
+      const st = (f) => { g.fillStyle = f; g.fill(); g.strokeStyle = C.ink; g.lineWidth = 7; g.lineJoin = 'round'; g.stroke(); };
+      g.beginPath(); g.rect(-240, -232, 300, 190); st(C.red);
+      patti(g, -236, -228, 292, 28, [C.cobalt, C.lemon, C.red]); patti(g, -236, -74, 292, 28, [C.ink, C.sea, C.pink]);
+      [C.teal, C.cobalt, C.pink].forEach((c, i) => { g.beginPath(); g.rect(-228 + i * 97, -194, 86, 114); st(c); flower(g, -185 + i * 97, -137, 38, C.white, C.lemon, C.red, 9); });
+      g.beginPath(); g.moveTo(60, -42); g.lineTo(60, -176); g.lineTo(158, -176); g.lineTo(178, -102); g.lineTo(196, -96); g.lineTo(196, -42); g.closePath(); st(C.orange);
+      g.beginPath(); g.moveTo(94, -158); g.lineTo(148, -158); g.lineTo(162, -104); g.lineTo(94, -104); g.closePath(); st(C.ink);
+      g.beginPath(); g.moveTo(52, -180); g.lineTo(176, -180); g.lineTo(226, -272); g.lineTo(60, -236); g.closePath(); st(C.cobalt); flower(g, 140, -218, 30, C.pink, C.white, C.marigold, 9);
+      for (let i = 0; i < 12; i++) { g.beginPath(); g.arc(-228 + i * 25, -240, 13, Math.PI, 0); st([C.lemon, C.pink, C.sea, C.white][i % 4]); }
+      for (const q of [-170, -96, 128]) { g.beginPath(); g.arc(q, -30, 38, 0, TAU); st(C.ink); flower(g, q, -30, 27, C.red, C.white, C.lemon, 9); }
+    });
+    for (let i = 0; i < 9; i++) spray(g, x + (i + 0.4) * w * 0.12, y + h * 0.99, h * 0.075, 0, [[C.red, C.blush, C.lemon], [C.white, C.sky, C.red]][i % 2], 8);
+  },
   // Import Desk: contact cards sorted into rows, planted like a flower bed.
   importer(g, x, y, w, h) {
     skyWash(g, x, y, w, h, ['#ffb400', '#ffe04a', '#fff9ec']);
@@ -97,11 +154,11 @@ function plate(g, x, y, w, h, text) {
 
 // Side wall. Panels run left to right in `list`.
 export function sideWall(list) {
-  const W = 4096, H = 1500, [c, g] = canvas(W, H);
+  const W = 6144, H = 1500, [c, g] = canvas(W, H);
   g.fillStyle = C.red; g.fillRect(0, 0, W, H);
   patti(g, 0, 0, W, 96, [C.cobalt, C.marigold, C.red]);
   g.fillStyle = C.teal; g.fillRect(0, 96, W, 76);
-  for (let i = 0; i < 46; i++) flower(g, (i + 0.5) * (W / 46), 134, 31, i % 2 ? C.pink : C.white, i % 2 ? C.white : C.sky, C.marigold, 8);
+  for (let i = 0; i < 69; i++) flower(g, (i + 0.5) * (W / 69), 134, 31, i % 2 ? C.pink : C.white, i % 2 ? C.white : C.sky, C.marigold, 8);
   const top = 190, bottom = 1220, gap = 62, w = (W - gap * (list.length + 1)) / list.length;
   const grounds = [C.teal, C.red, C.cobalt, C.deep];
   const rims = [[C.lemon, C.pink, C.white, C.marigold], [C.lemon, C.white, C.sky, C.red], [C.marigold, C.red, C.blush, C.lemon], [C.sea, C.marigold, C.lemon, C.red]];
@@ -116,8 +173,8 @@ export function sideWall(list) {
   return c;
 }
 
-export const leftWall = () => sideWall([['market', 'ETF and 13F'], ['events', '1M+ events a day'], ['clients', '100+ clients'], ['haul', '500 GB moved']]);
-export const rightWall = () => sideWall([['relay', 'Event Relay'], ['importer', 'Import Desk']]);
+export const leftWall = () => sideWall([['market', 'Market data'], ['events', '1M+ events a day'], ['clients', '100+ clients'], ['haul', '500 GB moved'], ['agents', 'AI agents'], ['calls', 'Integrations']]);
+export const rightWall = () => sideWall([['relay', 'Event Relay'], ['importer', 'Import Desk'], ['truck', 'This truck']]);
 
 // The crown over the cab.
 export function crown() {

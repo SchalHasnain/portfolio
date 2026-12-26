@@ -39,8 +39,8 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:.75rem 1.5rem;font-size:clamp
 dt{font-weight:700}
 ol{list-style:none;padding:0;display:grid;gap:1.15rem;font-size:clamp(1.08rem,1.4vw,1.3rem);line-height:1.38;margin-bottom:1.5rem}
 li b{display:block;color:var(--lemon);font-size:1.35rem}
-.c-plum p{font-size:1.2rem}
-@media (min-width:900px){.col .c-plum{min-height:135vh}.c-plum h2{font-size:clamp(2.8rem,4.4vw,5rem);margin-bottom:1.2rem}.col .c-plum>*:last-child{margin-bottom:0}}
+.road p{font-size:1.2rem}
+@media (min-width:900px){.col .road{min-height:135vh}.road h2{font-size:clamp(2.8rem,4.4vw,5rem);margin-bottom:1.2rem}.col .road>*:last-child{margin-bottom:0}}
 .end{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:12vh 4vw;color:var(--white)}
 .end>div{width:min(36rem,42vw)}
 .end h2{font-size:clamp(4rem,9.5vw,10.5rem);line-height:.82;color:var(--lemon);text-shadow:.02em .02em 0 var(--ink),.04em .04em 0 var(--red)}
