@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schal Hasnain, senior full-stack engineer in Lahore</title>
+<meta name="description" content="Senior full-stack engineer in Lahore. Laravel, Node.js, React and AWS. Event pipelines, CRM platforms and APIs, painted on a truck.">
+<meta property="og:title" content="Schal Hasnain, senior full-stack engineer">
+<meta property="og:description" content="Laravel, Node.js, React and AWS. My work, painted on a truck.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://schalhasnain.vercel.app/">
+<meta property="og:image" content="https://schalhasnain.vercel.app/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0fa3a0">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#work">Skip to my work</a>
+<div class="sky" aria-hidden="true"></div>
+<h1 class="name">Schal<br>Hasnain</h1>
+<canvas id="stage" role="img" aria-label="A hand-painted Pakistani truck driving along a road. Its panels show Schal's work."></canvas>
+<div class="fallback" aria-hidden="true"></div>
+
+<nav aria-label="Sections">
+  <a href="#work">Work</a><a href="#tools">Tools</a><a href="#projects">Projects</a><a href="#road">Career</a><a href="#contact">Contact</a>
+</nav>
+
+<main>
+  <header class="hero" data-stop>
+    <div class="hero-text">
+      <p>I'm a senior full-stack engineer in Lahore, and I haul data. Over a million events a day travel through pipelines I've built, on their way to live dashboards.</p>
+      <div class="actions">
+        <a class="btn" href="mailto:schal901@gmail.com">Email me</a>
+        <a class="btn alt" href="/Schal-Hasnain-Resume.pdf">My resume</a>
+        <button class="btn horn" type="button" data-horn>Blow the horn</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="col left" id="work">
+    <section class="c-red" data-stop>
+      <h2>ETF and 13F tracking</h2>
+      <p>I built the back-end API that tracks ETFs and 13F filings, the reports large US investors file each quarter to show what they own.</p>
+      <p>I also built the dashboards that show the data.</p>
+    </section>
+    <section class="c-cobalt" data-stop>
+      <h2>A million events a day</h2>
+      <p>Serverless pipelines on AWS carry changes from Salesforce to live React dashboards, using Lambda, EventBridge, SQS and Event Relay.</p>
+      <p>Syncs that used to take hours now take seconds, at 99.9% uptime.</p>
+    </section>
+    <section class="c-pink" data-stop>
+      <h2>CRM for 100+ clients</h2>
+      <p>I lead the architecture of CRM platforms used by more than a hundred enterprise clients, built on SuiteCRM, Laravel and Angular.</p>
+      <p>A redesign of the front and back end made them 40% faster. I also led the move from one large application to microservices.</p>
+    </section>
+    <section class="c-teal" data-stop>
+      <h2>500 GB moved</h2>
+      <p>I wrote the tools that took more than 500 GB of legacy data to the cloud, with no downtime and nothing lost.</p>
+      <p>Later I put the whole stack in Docker and Kubernetes, which cut deployment time by 60%.</p>
+    </section>
+    <section class="c-lemon" id="tools" data-stop>
+      <h2>What I carry</h2>
+      <dl>
+        <dt>Back end</dt><dd>PHP, Laravel, Node.js, TypeScript, REST and GraphQL APIs</dd>
+        <dt>Front end</dt><dd>React, Angular, Vue</dd>
+        <dt>Data</dt><dd>PostgreSQL, MySQL, MongoDB, Redis</dd>
+        <dt>Cloud</dt><dd>AWS, Docker, Kubernetes, Terraform, CI/CD</dd>
+        <dt>CRM</dt><dd>SuiteCRM, Salesforce, Xero and Twilio integrations</dd>
+        <dt>AI</dt><dd>AI agents and MCP, with Claude Code, Cursor and GitHub Copilot</dd>
+      </dl>
+    </section>
+  </div>
+
+  <div class="col right" id="projects">
+    <section class="c-cobalt" data-stop>
+      <h2>Event Relay</h2>
+      <p>Your app sends one event. Event Relay delivers it as a signed webhook to everyone who asked for it, retries the failures, and keeps the ones that never arrive so you can send them again.</p>
+      <p>It delivers about 28,000 webhooks a minute on two CPU cores. Built with NestJS, PostgreSQL, Redis and React.</p>
+      <a class="btn" href="https://github.com/SchalHasnain/event-relay">See the code on GitHub</a>
+    </section>
+    <section class="c-red" data-stop>
+      <h2>Import Desk</h2>
+      <p>Import Desk brings contact spreadsheets into a CRM. You match the columns and choose what happens to duplicates. Rows that fail come back with the reason beside them, and you can undo a whole import.</p>
+      <p>It imports 200,000 rows in about 25 seconds. Built with Laravel, PostgreSQL and Vue.</p>
+      <a class="btn" href="https://github.com/SchalHasnain/import-desk">See the code on GitHub</a>
+    </section>
+    <section class="c-plum" id="road" data-stop>
+      <h2>The road so far</h2>
+      <ol>
+        <li><b>January 2025 to now</b>Senior Software Engineer at Rolustech. I lead architecture and mentor five engineers.</li>
+        <li><b>May 2023</b>Software Engineer at Rolustech. Event pipelines, dashboards and data migrations.</li>
+        <li><b>May 2022</b>Associate Software Engineer at Rolustech. Full-stack features and AWS servers.</li>
+        <li><b>2018 to 2022</b>Bachelor of Computer Science, COMSATS University Islamabad, Lahore campus.</li>
+      </ol>
+      <p>Certificates: Copado AI (2026) and Introduction to Docker by Le Wagon (2024). My clients have been in the US, Canada, the UAE and Pakistan.</p>
+    </section>
+  </div>
+
+  <footer class="end" id="contact" data-stop>
+    <div>
+      <h2>See you again</h2>
+      <div class="sign"><p>That's what the tailgate says. Before I drive off, tell me what you need moved.</p>
+      <ul>
+        <li><a href="mailto:schal901@gmail.com">schal901@gmail.com</a></li>
+        <li><a href="tel:+923009492821">+92 300 9492821</a></li>
+        <li><a href="https://www.linkedin.com/in/schal-hasnain">LinkedIn</a></li>
+        <li><a href="https://github.com/SchalHasnain">GitHub</a></li>
+        <li><a href="/Schal-Hasnain-Resume.pdf">Resume (PDF)</a></li>
+      </ul>
+      <button class="btn horn" type="button" data-horn>Blow the horn</button></div>
+    </div>
+  </footer>
+</main>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
