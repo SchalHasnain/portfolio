@@ -64,7 +64,9 @@ async function start() {
   function measure() {
     W = innerWidth; H = innerHeight; wide = W >= 900;
     renderer.setSize(W, H, false); camera.aspect = W / H;
-    const y = scrollY; marks = sections.map((s) => { const b = s.getBoundingClientRect(); return wide ? b.top + y + b.height / 2 - H / 2 : b.top + y - H * 0.54; });
+    const y = scrollY; marks = sections.map((s) => { const b = s.getBoundingClientRect(); if (!wide) return b.top + y - H * 0.54;
+      const h = s.querySelector('h2'), mid = b.top + b.height / 2 - H / 2; // keep headings clear of the menu
+      return y + (h ? Math.min(mid, h.getBoundingClientRect().top - 78) : mid); });
     marks[0] = 0; const end = marks.length - 1; if (!wide) marks[end] += H * 0.54; marks[end] = Math.min(marks[end], root.scrollHeight - H);
   }
   measure(); addEventListener('resize', measure); new ResizeObserver(measure).observe(document.body);

@@ -54,7 +54,7 @@ export function buildWorld(truck) {
   // hills on the horizon do not move
   const hills = [];
   for (let k = 0; k < 2; k++) for (let i = 0; i < 26; i++) {
-    const a = (i / 26) * Math.PI * 2 + k * 0.13 + r() * 0.1, d = 150 + k * 34, h = (k ? 23 : 11) * (0.55 + r() * 0.75);
+    const a = (i / 26) * Math.PI * 2 + k * 0.13 + r() * 0.1, d = 150 + k * 34, h = (k ? 15 : 8) * (0.55 + r() * 0.75);
     const cone = new THREE.Mesh(new THREE.ConeGeometry((k ? 32 : 30) * (0.8 + r() * 0.5), h, 5, 1), null);
     cone.position.set(Math.cos(a) * d, h / 2 - 0.6, Math.sin(a) * d); cone.rotation.y = r() * 3; cone.userData.k = k; hills.push(cone); g.add(cone);
   }
